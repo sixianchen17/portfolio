@@ -1,0 +1,199 @@
+export const metadata = {
+  slug: "budget-planner",
+  title: "Budget Planner",
+  shortTitle: "Budget Planner",
+  category: "Interaction Design",
+  date: "December 2022",
+  role: "UI Design, UX Design",
+  collaborators: undefined,
+  overview:
+    "A mobile app that empowers people to take control of their personal finances by tracking income, expenses, and savings goals all in one place — without the stress of complicated spreadsheets.",
+  accent: "#b45309",
+  accentSoft: "#fef3c7",
+};
+
+<Callout icon="🏆" title="Hackathon win">
+  This is a hackathon project that won first place across the Card Servicing
+  Lab.
+</Callout>
+
+## Managing money isn't easy for everyone
+
+The problem with budgeting today is that most people struggle to track where
+their money goes. Existing solutions are either too complex, require
+financial expertise, or lack personalization. The average young adult
+doesn't have the time or energy to maintain detailed budgets, yet they need
+better visibility into their finances.
+
+## Self-service challenge
+
+1. An app that makes budgeting as simple as checking social media.
+2. A tool that helps users set realistic savings goals without guilt.
+3. A solution that automates expense categorization while staying flexible.
+
+## Aimed at young professionals
+
+During our discovery phase, we focused on understanding the financial habits
+of millennials and Gen Z professionals who are managing money independently
+for the first time.
+
+### Quantitative research
+
+We conducted online surveys and received over 800 responses. The results
+gave us several insights:
+
+- 65% of respondents were between the ages of 20–30.
+- 72% reported feeling "anxious" or "uncertain" about their financial future.
+- 80% wanted an easier way to track monthly expenses without "spreadsheets."
+- Many respondents mentioned that gamification (progress tracking, streaks)
+  would make budgeting less overwhelming.
+
+<Callout icon="💭">
+  With these insights, we designed our MVP to focus on simplicity,
+  automation, and motivation. We also tailored our product messaging to
+  appeal to young professionals seeking financial peace of mind.
+</Callout>
+
+## Targeting financially curious beginners + side hustlers
+
+From our research, we developed personas. We decided to prioritize the
+**"financially curious beginner"** who wants control without complexity.
+
+![Persona: Lina, financially curious beginner](/images/work/budget-planner/persona-lina.png)
+
+## Their journey starts with a paycheck
+
+We mapped out the journey of "Lina," a 24-year-old marketing assistant who
+wants to save for travel while managing rent, bills, and daily expenses.
+
+![Customer journey map for Lina](/images/work/budget-planner/journey-map.png)
+
+## Steps to make Budget Planner a reality
+
+After outlining Lina's journey, we created low-fidelity wireframes to
+validate core features: automatic categorization, savings goal tracker, and
+monthly overview.
+
+### Wireframes
+
+<Gallery
+  images={[
+    {
+      src: "/images/work/budget-planner/wireframe-1.jpeg",
+      alt: "Budget Planner wireframe sketches, page 1",
+    },
+    {
+      src: "/images/work/budget-planner/wireframe-2.jpeg",
+      alt: "Budget Planner wireframe sketches, page 2",
+    },
+  ]}
+/>
+
+### Heuristic review of the first design
+
+**1. Visibility of system status** — ✅ The UI clearly shows total spent and
+remaining budget at the top. ⚠️ The progress bars and pie chart provide
+useful visual feedback but could be more interactive.
+_Recommendation: add dynamic tooltips on the chart to show amounts per
+category._
+
+**2. Match between system & real world** — ✅ Categories use familiar icons
+and terms (Groceries, Travel, etc.). ⚠️ The label "Other" is vague and might
+confuse users.
+_Recommendation: allow users to customize category labels for better
+relevance._
+
+**3. User control & freedom** — ⚠️ Users may overspend without clear
+corrective actions (e.g., Eating Out shows £54.73/£50 in red but no
+suggestion).
+_Recommendation: provide quick actions ("Adjust budget" or "Reallocate from
+Other") directly from the overspend alert._
+
+**4. Consistency & standards** — ⚠️ "Eating Out" uses a red progress bar, but
+other categories default to green even when close to the limit.
+_Recommendation: standardize color thresholds — green for safe, amber for
+near limit, red for exceeded._
+
+**5. Error prevention** — ⚠️ Overspending alerts are only visual (red text)
+and users might miss them.
+_Recommendation: provide proactive alerts, e.g. a notification when a budget
+is exceeded._
+
+**6. Recognition rather than recall** — ⚠️ Users must mentally calculate how
+much is left overall after each category.
+_Recommendation: add a "Remaining Budget" summary at the top, next to Total
+Spent._
+
+**7. Flexibility & efficiency of use** — ⚠️ No shortcuts for advanced users;
+editing requires tapping into each budget separately.
+_Recommendation: enable bulk editing or quick-adjust sliders for power
+users._
+
+**8. Aesthetic & minimalist design** — ✅ Clean, uncluttered layout with
+generous white space. ⚠️ The five-color palette is somewhat inconsistent and
+may overwhelm.
+_Recommendation: use a consistent pastel palette with meaningful
+associations._
+
+**9. Help users recognize, diagnose & recover from errors** — ⚠️ No clear
+guidance on what happens if a user overspends multiple categories.
+_Recommendation: suggest rebalancing, e.g. "Reduce Entertainment by £5 to
+balance Eating Out."_
+
+**10. Help & documentation** — ⚠️ No visible onboarding; a first-time user
+might not understand how to edit budgets or categories.
+_Recommendation: add a short onboarding walkthrough or a help icon with
+FAQs._
+
+**Summary:** the Budget Planner UI is strong in clarity, structure, and
+real-world match. The improvements needed were error prevention & recovery,
+color-coding consistency, flexibility for advanced users, and better
+guidance and support.
+
+## Design iteration — accessibility and inclusive design
+
+After our initial design review, we prioritized accessibility and inclusive
+design principles to ensure Budget Planner would be usable by everyone,
+regardless of ability.
+
+### Color and visual design
+
+- Implemented a color-independent design system for data visualizations,
+  particularly for the budget category pie charts.
+- Added patterns and text labels to complement color coding, so users with
+  color blindness can distinguish between categories.
+- Maintained a minimum contrast ratio of 4.5:1 for all text to meet WCAG AA
+  standards.
+
+### Interactive elements
+
+- Increased touch targets to a minimum of 44x44px for all interactive
+  elements.
+- Added clear focus states for keyboard navigation.
+- Implemented predictable placement of recurring elements to improve motor
+  planning for users with mobility challenges.
+
+### Information architecture
+
+- Structured content with proper heading hierarchy to support screen reader
+  navigation.
+- Provided alternative text for all images and icons.
+- Added descriptive labels to form fields and buttons beyond visual design.
+
+<Callout icon="✅">
+  After implementing these accessibility improvements, we conducted testing
+  with users who have various disabilities, including visual impairments and
+  motor challenges. Their feedback helped us refine the app further and
+  ensure we were meeting WCAG 2.1 AA standards.
+</Callout>
+
+## Takeaways
+
+<Callout icon="🔑" title="Where we landed — and where we could grow">
+  Our MVP resonated with young professionals who want clarity and simplicity
+  in managing money. Opportunities to grow include:
+
+  - Integrating with banks and payment apps for seamless tracking.
+  - Introducing "smart insights" to suggest where users can cut spending.
+  - Exploring gamification with rewards for meeting savings milestones.
+</Callout>

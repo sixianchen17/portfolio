@@ -1,0 +1,283 @@
+export const metadata = {
+  slug: "lendwise",
+  title: "Lendwise: AI-Powered Loan Eligibility Explainer",
+  shortTitle: "Lendwise",
+  category: "UX Research",
+  date: "June 2026",
+  role: "UX Research",
+  collaborators: "Cari Atwell, Eris Do",
+  overview:
+    "An AI-powered loan eligibility explainer that transforms a rejection into a transparent, actionable, and supportive experience — helping applicants understand why they were declined and what steps they can take toward future approval.",
+  accent: "#0f766e",
+  accentSoft: "#ccfbf1",
+};
+
+## 🎯 The challenge
+
+How do you take the most demoralizing moment in financial services and turn
+it into the most useful one?
+
+Loan applicants are frequently rejected with little to no explanation. What
+follows is often confusion, frustration, and uncertainty about what to do
+next. For lenders, these moments represent lost future customers and growing
+regulatory pressure to provide meaningful explanations. For applicants, they
+can lead to financial exclusion and increased reliance on predatory lending
+alternatives.
+
+**Opportunity:** create an AI-powered loan eligibility explainer that
+transforms a silent rejection into a clear, actionable roadmap toward
+approval.
+
+## 🧩 Problem space
+
+**For applicants** — rejection feels like a dead end, no explanation is
+provided, no clear next steps exist, financial jargon creates confusion, and
+trust in lending institutions decreases.
+
+**For lenders** — potential future customers are lost, customer
+relationships end abruptly, compliance expectations continue to grow, and
+support teams receive preventable inquiries.
+
+**For society** — financial exclusion increases, consumers drift toward
+high-risk alternatives, and access to mainstream lending decreases.
+
+## 🔍 Research methods
+
+**Competitive analysis** — evaluated existing lending and credit platforms
+to understand how rejection experiences are currently handled.
+
+**Regulatory review** — reviewed emerging expectations around explainability
+and transparency in lending decisions.
+
+**AI-assisted exploration** — used Claude and ChatGPT to explore
+explainability frameworks, conversational patterns, and trust-building
+mechanisms.
+
+## 🎨 Design influences
+
+- **Behavioral economics** — understanding decision-making under stress and
+  uncertainty.
+- **Explainable AI** — designing systems that reveal reasoning instead of
+  presenting black-box decisions.
+- **Financial literacy research** — reducing barriers created by industry
+  terminology.
+- **Stress-state design** — optimizing experiences for emotionally
+  vulnerable moments.
+
+## 💡 Key insights from user interviews
+
+To better understand the experience of loan rejection, we conducted
+exploratory interviews and reviewed discussions from applicants who had
+recently been declined for credit. The goal was to uncover how users
+interpreted rejection decisions, what information they needed most, and how
+they felt immediately after receiving a decline.
+
+### Key feedback
+
+> "I was told my application was unsuccessful, but I have no idea why."
+
+Users consistently expressed frustration with vague rejection messages that
+provided little context about the decision.
+
+> "I don't know if reapplying will help or make things worse."
+
+Many participants were unsure how lending decisions worked and feared
+damaging their credit score by taking the wrong action.
+
+> "If AI is making these decisions, I want to know what it's looking at."
+
+Users were skeptical of AI-driven recommendations and wanted greater
+transparency into how decisions were made.
+
+> "I just wanted someone to tell me what I should do next."
+
+Participants were less concerned with the rejection itself and more
+concerned with the lack of actionable guidance afterward.
+
+### Thematic analysis
+
+After synthesizing interview data, six recurring themes emerged.
+
+**1. Lack of transparency** — participants rarely understood why they had
+been declined and felt excluded from the decision-making process.
+_Need: clear, personalized explanations in plain language._
+
+**2. No actionable next steps** — most users were uncertain about how to
+improve their eligibility or when they should apply again.
+_Need: a concrete roadmap with achievable actions._
+
+**3. Fear of making things worse** — concerns about credit scores and
+future applications often prevented users from taking action.
+_Need: confidence-building guidance and reapplication readiness indicators._
+
+**4. Distrust of AI decisions** — users questioned whether AI systems were
+fair, accurate, and unbiased.
+_Need: explainability, transparency, and visibility into decision factors._
+
+**5. Limited human support** — applicants struggled to find meaningful
+support after being declined.
+_Need: a system that provides guidance even when human assistance is
+unavailable._
+
+**6. Financial jargon creates barriers** — technical lending terminology
+created confusion and increased anxiety.
+_Need: simple explanations tailored to varying levels of financial
+literacy._
+
+## 🏁 Competitor analysis
+
+![Competitor analysis of lending and credit platforms](/images/work/lendwise/competitor-analysis.png)
+
+No competitor solves the entire journey — existing products offer pieces of
+the experience (rejection reasons, credit monitoring, loan recommendations,
+educational content) but none connect these into a complete recovery
+journey. The best explanations are also platform-locked: some lenders
+provide strong explanations, but only within their own ecosystems, so a
+universal translation layer doesn't exist.
+
+Trust is a major competitive gap — aggressive marketing and inflated
+approval odds have damaged trust across the category, making transparency a
+strategic differentiator. Business models also influence advice quality:
+platforms driven by referral revenue may have incentives that conflict with
+objective guidance. Lendwise avoids this by operating as a B2B SaaS platform
+for lenders.
+
+## 👤 Personas
+
+<Gallery
+  images={[
+    {
+      src: "/images/work/lendwise/persona-steph.png",
+      alt: "Primary persona: Steph, first-time loan applicant",
+      caption: "Primary — Steph, first-time loan applicant",
+    },
+    {
+      src: "/images/work/lendwise/persona-marcus.png",
+      alt: "Secondary persona: Marcus, returning loan applicant",
+      caption: "Secondary — Marcus, returning loan applicant",
+    },
+  ]}
+/>
+
+**Steph** is a working professional applying for her first personal loan,
+likely to consolidate credit card debt, fund an emergency, or make a
+significant purchase. She has no prior credit products and is navigating the
+lending process entirely for the first time — digitally competent, but not
+deeply technical.
+
+**Marcus** experienced significant financial hardship 5–7 years ago that
+damaged his credit severely. Over the past 2–3 years he has stabilized his
+finances, but has applied for loans 2–4 times in the past 12–18 months and
+been rejected each time. He's discouraged but determined to rebuild.
+
+## 🗺️ User flow
+
+![User flow diagram](/images/work/lendwise/user-flow.png)
+
+## 🚀 Defining the opportunity
+
+**Four things AI can do at scale:**
+
+- **Translate complex lending logic** — convert lender criteria into
+  personalized, plain-language explanations.
+- **Calculate exact gaps** — instead of "Your score is too low," provide
+  "Pay down £420 in revolving debt and you become eligible."
+- **Model future readiness** — project approval likelihood over time and
+  identify when users become eligible.
+- **Respond with empathy** — provide personalized acknowledgment during a
+  moment of disappointment.
+
+## 🧠 Product vision
+
+A three-layer AI-powered experience that supports applicants from rejection
+through eventual approval.
+
+**Layer 1 — The rejection moment.** Goal: reduce confusion and emotional
+friction. Features: plain-language rejection reason, gap meter, empathetic
+messaging, transparent explanation. Outcome: applicants understand what
+happened.
+
+**Layer 2 — The personalized plan.** Goal: create a realistic path forward.
+Features: AI-generated action plan, life snapshot intake, first-win
+recommendations, alternative lending options, honest timeline estimates.
+Outcome: applicants know exactly what to do next.
+
+**Layer 3 — Visible progress.** Goal: maintain motivation over time.
+Features: readiness score, progress dashboard, milestone tracking,
+reapplication signals. Outcome: applicants gain confidence and know when to
+reapply.
+
+## 🧱 Wireframes
+
+![Wireframes for the three-layer product experience](/images/work/lendwise/wireframes.png)
+
+## 🛡️ Designing trust
+
+**Core principle:** trust is built through transparency, not certainty. The
+AI should clearly communicate what it knows, what it doesn't know, why it
+made a recommendation, and how confident it is.
+
+| What AI knows | What AI doesn't know |
+| --- | --- |
+| Credit report information, income and debt data, lender eligibility criteria, user-provided context | Gender, ethnicity, relationship status, housing type, future income changes |
+
+Each recommendation includes an impact ranking, expected outcome, reasoning
+behind prioritization, and the opportunity to challenge the recommendation.
+Confidence is signaled at three levels — **Clear** (decision can be trusted
+as presented), **Borderline** (human review is automatically surfaced), and
+**Close Call** (manual review is recommended).
+
+## 📏 Measuring success
+
+**Primary metrics** — reapplication rate (percentage of declined applicants
+who reapply within three months) and approval rate on reapplication
+(percentage approved after following guidance).
+
+**User metrics** — "I understand why I was declined," "I know what to do
+next."
+
+**Behavioral metrics** — reduced abandonment, increased engagement with
+recommendations.
+
+**Long-term metrics** — customer conversion after initial rejection,
+retained lender relationships, reduced drift toward predatory lending.
+
+## 🌍 Expected impact
+
+**For applicants** — rejection becomes a starting point rather than a dead
+end, clear guidance replaces uncertainty, and vulnerability to predatory
+alternatives is reduced.
+
+**For lenders** — higher customer retention, better compliance outcomes,
+stronger customer trust, and future applicants become future customers.
+
+## 🪞 Reflection
+
+**What worked** — we identified a meaningful market gap; research naturally
+shaped the product architecture; trust and transparency became a core
+differentiator; business and regulatory goals aligned.
+
+**Challenges** — a limited validation window; difficulty recruiting recently
+declined applicants; proprietary lender decision criteria; regulatory
+complexity.
+
+**Key lessons** — tone is a design decision: the emotional experience
+matters as much as the information being delivered. Explainability is a UX
+problem: transparency must be designed, not simply implemented. Strong
+problem statements emerge from research: the best product opportunities are
+discovered, not assumed.
+
+## ✅ Next steps
+
+- **Usability testing** — test with recently declined applicants.
+- **Lender validation** — validate the B2B model with real lending partners.
+- **Accessibility audit** — conduct a WCAG 2.2 review.
+- **Bias assessment** — perform an independent audit across demographic
+  groups.
+
+<Callout icon="💡" title="Final takeaway">
+  Rejection is often experienced as abandonment. By combining explainable
+  AI, transparency, and empathy, Lendwise transforms a negative financial
+  experience into a clear path forward — helping applicants understand not
+  just why they were declined, but how they can succeed next time.
+</Callout>
