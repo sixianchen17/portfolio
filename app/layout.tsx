@@ -20,15 +20,15 @@ const SITE_URL = "https://sixianchen-portfolio.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Sixian Chen — UX / Design Researcher",
+    default: "Sixian Chen — Creative Technologist",
     template: "%s — Sixian Chen",
   },
   description:
-    "UX / Design Researcher with a PhD in Human-Computer Interaction, using design research and AI-powered methods to uncover unmet needs and shape human-centered products.",
+    "Creative technologist with a PhD in Human-Computer Interaction, building prototypes at the intersection of design, code, and AI.",
   openGraph: {
-    title: "Sixian Chen — UX / Design Researcher",
+    title: "Sixian Chen — Creative Technologist",
     description:
-      "Using design research and AI-powered methods to uncover unmet needs, challenge assumptions, and shape human-centered products.",
+      "I turn ideas into working prototypes, fast — combining code, design, and AI-powered tools to explore what a product could be.",
     type: "website",
   },
 };

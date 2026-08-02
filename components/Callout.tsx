@@ -10,7 +10,7 @@ export default function Callout({
   children: ReactNode;
 }) {
   return (
-    <aside className="my-8 rounded-xl border border-stone-200 bg-stone-50 p-6">
+    <aside className="my-8 w-full max-w-xl rounded-xl border border-stone-200 bg-stone-50 p-6">
       <div className="flex gap-3">
         <span className="text-xl leading-none">{icon}</span>
         <div className="min-w-0 flex-1 text-[15px] leading-relaxed text-stone-700 [&>p:last-child]:mb-0 [&>ul]:mb-0">

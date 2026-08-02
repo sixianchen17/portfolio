@@ -15,13 +15,15 @@ export type ProjectMeta = {
   overview: string;
   accent: string;
   accentSoft: string;
+  coverImage?: string;
 };
 
 export const projectSlugs = [
   "budget-planner",
-  "leaf-lovers",
-  "swurl",
   "lendwise",
+  "swurl",
+  "leaf-lovers"
+  ,
 ] as const;
 
 export type ProjectSlug = (typeof projectSlugs)[number];
@@ -30,9 +32,11 @@ type CaseStudyModule = { metadata: ProjectMeta; default: ComponentType };
 
 const modules: Record<ProjectSlug, CaseStudyModule> = {
   "budget-planner": budgetPlanner as unknown as CaseStudyModule,
+  "lendwise": lendwise as unknown as CaseStudyModule,
+  "swurl": swurl as unknown as CaseStudyModule,
   "leaf-lovers": leafLovers as unknown as CaseStudyModule,
-  swurl: swurl as unknown as CaseStudyModule,
-  lendwise: lendwise as unknown as CaseStudyModule,
+
+
 };
 
 export function getAllProjects(): ProjectMeta[] {

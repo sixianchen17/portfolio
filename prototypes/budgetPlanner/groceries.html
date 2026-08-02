@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Category Detail - Groceries</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "on-secondary-container": "#636465",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2e3132",
+                        "on-primary-fixed-variant": "#005236",
+                        "surface-tint": "#0e6c49",
+                        "inverse-on-surface": "#eff1f2",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "tertiary-fixed-dim": "#ffb3ac",
+                        "surface": "#f8fafb",
+                        "on-error": "#ffffff",
+                        "secondary": "#5d5f5f",
+                        "on-primary-container": "#8ee1b6",
+                        "tertiary": "#88000e",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdad6",
+                        "surface-bright": "#f8fafb",
+                        "on-primary-fixed": "#002113",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary": "#004c31",
+                        "outline-variant": "#bec9c0",
+                        "inverse-primary": "#85d7ad",
+                        "on-tertiary-fixed": "#410003",
+                        "outline": "#6f7a72",
+                        "on-surface": "#191c1d",
+                        "surface-container-high": "#e6e8e9",
+                        "on-tertiary-container": "#ffc0ba",
+                        "on-background": "#191c1d",
+                        "surface-dim": "#d8dadb",
+                        "on-surface-variant": "#3f4943",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#85d7ad",
+                        "on-secondary-fixed-variant": "#454747",
+                        "primary-fixed": "#a0f4c8",
+                        "surface-container": "#eceeef",
+                        "secondary-container": "#e2e2e2",
+                        "primary-container": "#006644",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#b1121b",
+                        "surface-container-low": "#f2f4f5",
+                        "surface-variant": "#e1e3e4",
+                        "secondary-fixed": "#e2e2e2",
+                        "background": "#f8fafb",
+                        "on-tertiary-fixed-variant": "#930010"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-gap": "0.75rem",
+                        "gutter": "1rem",
+                        "container-padding": "1rem",
+                        "card-internal-padding": "1rem",
+                        "section-margin": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "financial-display": ["Work Sans"],
+                        "label-caps": ["Work Sans"],
+                        "headline-md": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "headline-lg-mobile": ["Work Sans"],
+                        "headline-sm": ["Work Sans"],
+                        "headline-lg": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "financial-display": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #f8fafb;
+        }
+        body { font-family: 'Work Sans', sans-serif; -webkit-font-smoothing: antialiased; scrollbar-width: none; -ms-overflow-style: none; }
+        body::-webkit-scrollbar { display: none; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; display: inline-block; vertical-align: middle; }
+        .glass-header { backdrop-filter: blur(8px); background-color: rgba(0, 76, 49, 0.95); }
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-24 overflow-y-auto">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 h-14 glass-header shadow-md text-on-primary">
+<div class="flex items-center gap-4">
+<a href="/prototypes/budgetPlanner/budgetplanner.html" class="hover:bg-primary-container/20 p-2 rounded-full transition-colors active:opacity-90">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</a>
+<h1 class="text-headline-sm-mobile font-headline-sm-mobile font-bold">Groceries</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="hover:bg-primary-container/20 p-2 rounded-full transition-colors active:opacity-90">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<main class="pt-20 px-container-padding flex flex-col gap-section-margin max-w-xl mx-auto h-[calc(100dvh-5rem)] overflow-y-auto pb-24">
+<!-- Summary Section -->
+<section class="flex flex-col gap-stack-gap">
+<div class="bg-surface-container-lowest p-card-internal-padding rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-end mb-4">
+<div class="flex flex-col">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-wider">Total Spent</span>
+<div class="flex items-baseline gap-1">
+<span class="text-financial-display font-financial-display text-error">£68.53</span>
+<span class="text-body-md font-body-md text-on-surface-variant">of £30.00</span>
+</div>
+</div>
+<div class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-label-caps font-label-caps">
+                        Exceeded by £38.53
+                    </div>
+</div>
+<!-- Status Message -->
+<div class="flex items-center gap-2 mb-4 p-3 bg-error-container/20 rounded-lg">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+<p class="text-body-md font-body-md text-on-surface">You've spent 228% of your grocery budget this month.</p>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</section>
+<!-- Edit Budget Section -->
+<section class="flex flex-col gap-stack-gap"><h2 class="text-headline-sm font-headline-sm text-on-surface mb-stack-gap">Edit Budget</h2>
+<div class="bg-surface-container-lowest rounded-xl p-card-internal-padding card-shadow border border-surface-variant/50">
+<p class="text-label-caps font-label-caps text-on-surface-variant mb-4 uppercase tracking-wider">Monthly Allowance</p>
+<div class="flex items-center justify-between mb-6 bg-surface-container-low rounded-full p-2">
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-lowest text-primary shadow-sm hover:bg-surface-container active:scale-95 transition-all" id="decrement" onclick="adjustValue(-10)">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="text-financial-display font-financial-display text-on-surface" id="budget-value">£30.00</span>
+</div>
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container-lowest text-primary shadow-sm hover:bg-surface-container active:scale-95 transition-all" id="increment" onclick="adjustValue(10)">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-full font-semibold text-body-lg shadow-sm active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                    Save New Budget
+                </button>
+</div></section>
+<!-- Transactions List -->
+<section class="flex flex-col gap-stack-gap">
+<div class="flex justify-between items-center pl-1">
+<h2 class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-widest">Recent Transactions</h2>
+<button class="text-primary text-body-md font-semibold hover:underline">View All</button>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Transaction Item -->
+<div class="bg-surface-container-lowest p-card-internal-padding rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] flex items-center justify-between group hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-[#f68b1e]/10 flex items-center justify-center text-[#f68b1e]">
+<span class="material-symbols-outlined" data-icon="shopping_basket">shopping_basket</span>
+</div>
+<div class="flex flex-col">
+<span class="text-body-lg font-body-lg font-semibold text-on-surface">Waitrose</span>
+<span class="text-body-md font-body-md text-on-surface-variant">Today, 14:20</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-body-lg font-body-lg font-bold text-on-surface">-£45.00</span>
+<span class="text-label-caps font-label-caps text-secondary">Card *4421</span>
+</div>
+</div>
+<!-- Transaction Item -->
+<div class="bg-surface-container-lowest p-card-internal-padding rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] flex items-center justify-between group hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-[#00539f]/10 flex items-center justify-center text-[#00539f]">
+<span class="material-symbols-outlined" data-icon="local_mall">local_mall</span>
+</div>
+<div class="flex flex-col">
+<span class="text-body-lg font-body-lg font-semibold text-on-surface">Tesco</span>
+<span class="text-body-md font-body-md text-on-surface-variant">Yesterday, 18:45</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-body-lg font-body-lg font-bold text-on-surface">-£12.50</span>
+<span class="text-label-caps font-label-caps text-secondary">Apple Pay</span>
+</div>
+</div>
+<!-- Transaction Item -->
+<div class="bg-surface-container-lowest p-card-internal-padding rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] flex items-center justify-between group hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-[#e31837]/10 flex items-center justify-center text-[#e31837]">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+</div>
+<div class="flex flex-col">
+<span class="text-body-lg font-body-lg font-semibold text-on-surface">Sainsbury's</span>
+<span class="text-body-md font-body-md text-on-surface-variant">Oct 24, 11:12</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-body-lg font-body-lg font-bold text-on-surface">-£11.03</span>
+<span class="text-label-caps font-label-caps text-secondary">Card *4421</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Visualization Card -->
+<section class="flex flex-col gap-stack-gap">
+<h2 class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-widest pl-1">Spending Insight</h2>
+<div class="bg-primary-container text-on-primary-container p-card-internal-padding rounded-xl shadow-md">
+<div class="flex items-start gap-4">
+<div class="bg-primary p-2 rounded-lg text-on-primary">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+</div>
+<div class="flex flex-col gap-2">
+<p class="text-body-md font-body-md">You're spending 15% more on groceries compared to last month. Try shopping at local markets for bulk dry goods to save up to £20.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface dark:bg-surface-container pb-safe pt-2 px-2 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors" href="/prototypes/budgetPlanner/budgetplanner.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-caps font-label-caps">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/30 rounded-full px-4 py-1 scale-95" href="/prototypes/budgetPlanner/groceries.html">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="text-label-caps font-label-caps">Budgets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors" href="/prototypes/budgetPlanner/savings.html">
+<span class="material-symbols-outlined" data-icon="savings">savings</span>
+<span class="text-label-caps font-label-caps">Savings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors" href="/prototypes/budgetPlanner/settings.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-caps font-label-caps">Settings</span>
+</a>
+</nav>
+<script>
+        function adjustValue(amount) {
+            const display = document.getElementById('budget-value');
+            // Extract numerical value from string like "£30.00"
+            let currentValue = parseFloat(display.innerText.replace('£', ''));
+            if (isNaN(currentValue)) currentValue = 0;
+            const newValue = Math.max(0, currentValue + amount);
+            display.innerText = '£' + newValue.toFixed(2);
+            
+            // Micro-interaction for feedback
+            display.classList.add('scale-110');
+            setTimeout(() => display.classList.remove('scale-110'), 150);
+        }
+
+        // Hover animations for cards
+        document.querySelectorAll('.cursor-pointer').forEach(card => {
+            card.addEventListener('mousedown', () => card.style.transform = 'scale(0.98)');
+            card.addEventListener('mouseup', () => card.style.transform = 'scale(1)');
+            card.addEventListener('mouseleave', () => card.style.transform = 'scale(1)');
+        });
+    </script>
+</body></html>

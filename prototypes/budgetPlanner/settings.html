@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Settings - Financial Clarity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#a0f4c8",
+                    "inverse-primary": "#85d7ad",
+                    "surface-container-high": "#e6e8e9",
+                    "secondary-container": "#e2e2e2",
+                    "tertiary-fixed": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "error": "#ba1a1a",
+                    "on-surface": "#191c1d",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#f8fafb",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "surface-dim": "#d8dadb",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#8ee1b6",
+                    "surface": "#f8fafb",
+                    "on-tertiary-container": "#ffc0ba",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-fixed-variant": "#005236",
+                    "secondary-fixed": "#e2e2e2",
+                    "primary-container": "#006644",
+                    "on-tertiary-fixed-variant": "#930010",
+                    "inverse-on-surface": "#eff1f2",
+                    "primary": "#004c31",
+                    "on-secondary-container": "#636465",
+                    "tertiary-container": "#b1121b",
+                    "primary-fixed-dim": "#85d7ad",
+                    "on-secondary-fixed-variant": "#454747",
+                    "secondary": "#5d5f5f",
+                    "on-surface-variant": "#3f4943",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "outline-variant": "#bec9c0",
+                    "tertiary": "#88000e",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#eceeef",
+                    "surface-variant": "#e1e3e4",
+                    "outline": "#6f7a72",
+                    "on-background": "#191c1d",
+                    "tertiary-fixed-dim": "#ffb3ac",
+                    "surface-tint": "#0e6c49",
+                    "on-tertiary-fixed": "#410003",
+                    "on-primary-fixed": "#002113",
+                    "background": "#f8fafb",
+                    "surface-container-low": "#f2f4f5",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-gap": "0.75rem",
+                    "gutter": "1rem",
+                    "card-internal-padding": "1rem",
+                    "section-margin": "1.5rem",
+                    "container-padding": "1rem"
+            },
+            "fontFamily": {
+                    "financial-display": ["Work Sans"],
+                    "headline-lg": ["Work Sans"],
+                    "body-lg": ["Work Sans"],
+                    "label-caps": ["Work Sans"],
+                    "headline-sm": ["Work Sans"],
+                    "headline-md": ["Work Sans"],
+                    "headline-lg-mobile": ["Work Sans"],
+                    "body-md": ["Work Sans"]
+            },
+            "fontSize": {
+                    "financial-display": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #f8fafb;
+        }
+        body {
+            font-family: 'Work Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        body::-webkit-scrollbar { display: none; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(8px);
+            background-color: rgba(0, 76, 49, 0.95);
+        }
+        .ios-toggle:checked ~ .ios-toggle-dot {
+            transform: translateX(1.25rem);
+            background-color: white;
+        }
+        .ios-toggle:checked ~ .ios-toggle-bg {
+            background-color: #004c31; /* primary */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32 overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 h-14 glass-header shadow-md text-on-primary">
+<div class="flex items-center gap-4">
+<a href="/prototypes/budgetPlanner/budgetplanner.html" class="hover:bg-primary-container/20 p-2 rounded-full transition-colors active:opacity-90">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</a>
+<h1 class="text-headline-sm-mobile font-headline-sm-mobile font-bold">Settings</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="hover:bg-primary-container/20 p-2 rounded-full transition-colors active:opacity-90">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-gutter max-w-2xl mx-auto space-y-section-margin overflow-y-auto h-[calc(100dvh-5rem)] pb-24">
+<!-- Profile Header Section -->
+<section class="flex items-center gap-4 bg-surface-container-lowest p-card-internal-padding rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] border border-surface-container">
+<div class="relative w-16 h-16 rounded-full overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional studio headshot of a person with a friendly expression, soft lighting, and a clean minimalist background. The style is modern corporate with a focus on approachability and clarity, using a soft color palette that complements the emerald green and off-white brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxNcEZV7xf9TO_ApPzYqI9exZRakpojH3YCjhlDMjmW_GNcZsiRNLvsGTZc-j71_DBPp1UpEjwJ33gG1WcIymgLDl0gw292Cvq-eM0b6S6B3aup5KtMwVxla1wG4AyUa13niJPptLb_adm4isw3n51MxH_b_2ni_nUAnA6btHAIAvDgfVT12SaMj0yZxrf5mc7b1znhYzDVUzdLNrRDyVFrevDJItLIwOkuoqwDu9pXoX4OyJHnH8y"/>
+</div>
+<div class="flex-grow">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Alex Thompson</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">alex.thompson@clarity.com</p>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary" data-icon="edit">edit</span>
+</button>
+</section>
+<!-- Settings Groups -->
+<div class="space-y-stack-gap">
+<!-- Group: Security -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] border border-surface-container overflow-hidden">
+<div class="px-4 py-3 bg-surface-container-low border-b border-surface-container">
+<h3 class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Security</h3>
+</div>
+<div class="divide-y divide-surface-container">
+<!-- Face ID Toggle -->
+<div class="flex items-center justify-between p-card-internal-padding hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="face_id">vaccines</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Face ID</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only ios-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-secondary-container rounded-full ios-toggle-bg transition-colors duration-200"></div>
+<div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow-sm ios-toggle-dot transition-transform duration-200"></div>
+</label>
+</div>
+<!-- Passcode -->
+<button class="w-full flex items-center justify-between p-card-internal-padding hover:bg-surface-bright transition-colors active:scale-[0.98]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="lock">lock</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Change Passcode</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Group: Preferences -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] border border-surface-container overflow-hidden">
+<div class="px-4 py-3 bg-surface-container-low border-b border-surface-container">
+<h3 class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Preferences</h3>
+</div>
+<div class="divide-y divide-surface-container">
+<!-- Notifications -->
+<button class="w-full flex items-center justify-between p-card-internal-padding hover:bg-surface-bright transition-colors active:scale-[0.98]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Notifications</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md text-on-surface-variant">Daily</span>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</button>
+<!-- Currency -->
+<button class="w-full flex items-center justify-between p-card-internal-padding hover:bg-surface-bright transition-colors active:scale-[0.98]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="payments">payments</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Primary Currency</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md text-primary font-semibold">GBP (£)</span>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Group: Help & About -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] border border-surface-container overflow-hidden">
+<div class="px-4 py-3 bg-surface-container-low border-b border-surface-container">
+<h3 class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Support</h3>
+</div>
+<div class="divide-y divide-surface-container">
+<button class="w-full flex items-center justify-between p-card-internal-padding hover:bg-surface-bright transition-colors active:scale-[0.98]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="help">help</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Help Center</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="open_in_new">open_in_new</span>
+</button>
+<button class="w-full flex items-center justify-between p-card-internal-padding hover:bg-surface-bright transition-colors active:scale-[0.98]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="info">info</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Legal &amp; Privacy</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Sign Out -->
+<button class="w-full mt-4 flex items-center justify-center gap-2 p-card-internal-padding rounded-xl bg-tertiary-fixed text-on-tertiary-fixed-variant font-semibold hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-lg text-body-lg">Sign Out</span>
+</button>
+<div class="py-8 text-center">
+<p class="font-label-caps text-label-caps text-outline">FINANCIAL CLARITY v2.4.1</p>
+<p class="font-label-caps text-label-caps text-outline-variant mt-1">Made with discipline.</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface dark:bg-surface-container pb-safe pt-2 px-2 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors" href="/prototypes/budgetPlanner/budgetplanner.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-caps font-label-caps">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors" href="/prototypes/budgetPlanner/groceries.html">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-label-caps font-label-caps">Budgets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors" href="/prototypes/budgetPlanner/savings.html">
+<span class="material-symbols-outlined" data-icon="savings">savings</span>
+<span class="text-label-caps font-label-caps">Savings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/30 rounded-full px-4 py-1 scale-95" href="/prototypes/budgetPlanner/settings.html">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-label-caps font-label-caps">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for toggles and buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Haptic feedback simulation or navigation logic could go here
+                console.log('Action triggered:', this.innerText.trim());
+            });
+        });
+
+        // Simple animation logic for page entrance
+        window.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section, .bg-surface-container-lowest');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(10px)';
+                section.style.transition = 'all 0.4s ease-out';
+                setTimeout(() => {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, 50 * index);
+            });
+        });
+    </script>
+</body></html>

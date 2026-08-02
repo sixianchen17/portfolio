@@ -11,12 +11,21 @@ export default function ProjectCard({ project }: { project: ProjectMeta }) {
         className="flex h-52 items-center justify-center px-8 text-center sm:h-60"
         style={{ backgroundColor: project.accentSoft }}
       >
-        <span
-          className="font-display text-3xl font-semibold tracking-tight sm:text-4xl"
-          style={{ color: project.accent }}
-        >
-          {project.shortTitle}
-        </span>
+        {project.coverImage ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={project.coverImage}
+            alt={`${project.title} illustration`}
+            className="h-full w-full object-contain p-6"
+          />
+        ) : (
+          <span
+            className="font-display text-3xl font-semibold tracking-tight sm:text-4xl"
+            style={{ color: project.accent }}
+          >
+            {project.shortTitle}
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-6">
         <span className="w-fit rounded-full bg-stone-100 px-3 py-1 text-xs font-medium uppercase tracking-wide text-stone-500">

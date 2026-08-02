@@ -1,0 +1,479 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Budget Planning</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-tertiary-fixed": "#410003",
+                        "secondary": "#5d5f5f",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#85d7ad",
+                        "outline-variant": "#bec9c0",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "tertiary": "#88000e",
+                        "tertiary-fixed-dim": "#ffb3ac",
+                        "on-primary-container": "#8ee1b6",
+                        "inverse-on-surface": "#eff1f2",
+                        "on-surface": "#191c1d",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#e2e2e2",
+                        "primary-fixed-dim": "#85d7ad",
+                        "on-error-container": "#93000a",
+                        "outline": "#6f7a72",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#006644",
+                        "surface-container-high": "#e6e8e9",
+                        "surface-container": "#eceeef",
+                        "primary": "#004c31",
+                        "error": "#ba1a1a",
+                        "background": "#f8fafb",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#005236",
+                        "inverse-surface": "#2e3132",
+                        "on-primary-fixed": "#002113",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f8fafb",
+                        "surface-tint": "#0e6c49",
+                        "tertiary-fixed": "#ffdad6",
+                        "surface": "#f8fafb",
+                        "surface-dim": "#d8dadb",
+                        "surface-container-low": "#f2f4f5",
+                        "on-tertiary-fixed-variant": "#930010",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary-fixed": "#a0f4c8",
+                        "on-surface-variant": "#3f4943",
+                        "on-background": "#191c1d",
+                        "on-secondary-container": "#636465",
+                        "on-tertiary-container": "#ffc0ba",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#b1121b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-margin": "1.5rem",
+                        "stack-gap": "0.75rem",
+                        "card-internal-padding": "1rem",
+                        "gutter": "1rem",
+                        "container-padding": "1rem"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Work Sans"],
+                        "headline-lg": ["Work Sans"],
+                        "headline-lg-mobile": ["Work Sans"],
+                        "financial-display": ["Work Sans"],
+                        "label-caps": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "headline-md": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "financial-display": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Work Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .donut-segment { transition: stroke-dasharray 0.6s ease-out; transform-origin: center; transform: rotate(-90deg); }
+        .progress-bar-fill { transition: width 0.5s ease-in-out; }
+        .edit-overlay { transition: opacity 0.2s, visibility 0.2s; }
+        .hidden-edit { visibility: hidden; opacity: 0; }
+        .visible-edit { visibility: visible; opacity: 1; }
+    </style>
+<style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #f8fafb;
+    }
+    body {
+      min-height: 100dvh;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    body::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-20">
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 h-14 bg-primary dark:bg-primary shadow-md">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-primary cursor-pointer hover:bg-primary-container/20 p-2 rounded-full transition-opacity active:opacity-90">menu</span>
+<h1 class="text-headline-sm-mobile font-headline-sm-mobile text-on-primary">Budget Planning</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-primary cursor-pointer hover:bg-primary-container/20 p-2 rounded-full transition-opacity active:opacity-90">account_circle</span>
+</div>
+</header>
+<main class="pt-20 px-4 max-w-lg mx-auto overflow-y-auto h-[calc(100dvh-5rem)] pb-24">
+<nav class="flex items-center justify-between mb-6">
+<button class="p-2 text-primary hover:bg-surface-container-high rounded-full transition-all" data-action="prev-month" type="button">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<h2 class="text-headline-md font-headline-md text-primary" id="current-month">July 2026</h2>
+<button class="p-2 text-primary hover:bg-surface-container-high rounded-full transition-all" data-action="next-month" type="button">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+<section class="relative mb-8 p-6 bg-surface-container-lowest rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] overflow-hidden">
+<div class="relative z-10 flex flex-col items-center">
+<div class="relative w-48 h-48 mb-6"><svg class="w-full h-full" viewBox="0 0 42 42">
+<circle class="text-surface-container" cx="21" cy="21" fill="transparent" r="15.9155" stroke="currentColor" stroke-width="4"></circle>
+<circle class="donut-segment cursor-pointer hover:opacity-80 transition-opacity" cx="21" cy="21" fill="transparent" r="15.9155" stroke="#F9A825" stroke-dasharray="16.5 83.5" stroke-dashoffset="25" stroke-width="4.5" title="Groceries: £68.53 / £30 spent"></circle>
+<circle class="donut-segment cursor-pointer hover:opacity-80 transition-opacity" cx="21" cy="21" fill="transparent" r="15.9155" stroke="#00BFA5" stroke-dasharray="10.1 89.9" stroke-dashoffset="8.5" stroke-width="4.5" title="Food &amp; Drinks: £41.99 / £50 spent"></circle>
+<circle class="donut-segment cursor-pointer hover:opacity-80 transition-opacity" cx="21" cy="21" fill="transparent" r="15.9155" stroke="#1976D2" stroke-dasharray="5.3 94.7" stroke-dashoffset="-1.6" stroke-width="4.5" title="Shopping: £21.99 / £100 spent"></circle>
+<circle class="donut-segment cursor-pointer hover:opacity-80 transition-opacity" cx="21" cy="21" fill="transparent" r="15.9155" stroke="#90A4AE" stroke-dasharray="23.1 76.9" stroke-dashoffset="-6.9" stroke-width="4.5" title="Others: £25.00 / £75 spent"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<span class="text-headline-lg font-headline-lg text-primary" id="chart-percent">55%</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">Spent</span>
+</div></div>
+<div class="text-center space-y-1">
+<p class="text-body-md font-body-md text-on-surface-variant">Total Spent</p>
+<p class="text-financial-display font-financial-display text-primary" id="total-spent">£ 228.53</p>
+<div class="py-4 border-t border-outline-variant w-32 mx-auto"></div>
+<p class="text-body-md font-body-md text-on-surface-variant">Total Monthly Budget</p>
+<p class="text-headline-md font-headline-md text-primary" id="total-budget">£ 415</p>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<div class="flex items-center justify-between px-1 mb-2">
+<h3 class="text-headline-sm font-headline-sm">Monthly Category Budgets</h3>
+</div>
+<div class="space-y-3 pb-8" id="category-container"><div class="relative group bg-surface-container-lowest p-4 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] overflow-hidden transition-all hover:scale-[1.01] cursor-pointer border border-transparent hover:border-primary/20">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full flex items-center justify-center text-white" style="background-color: #F9A825">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+</div>
+<div>
+<h4 class="text-body-lg font-semibold text-on-surface">Groceries</h4>
+<p class="text-label-caps font-label-caps text-error">£68.53 / £30 spent</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px] transition-transform group-hover:translate-x-1">chevron_right</span>
+</div>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error" style="width: 100%"></div>
+</div>
+</div>
+<div class="relative group bg-surface-container-lowest p-4 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] overflow-hidden transition-all hover:scale-[1.01] cursor-pointer border border-transparent hover:border-primary/20">
+  <div class="flex items-center justify-between mb-3">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center text-white" style="background-color: #00BFA5">
+        <span class="material-symbols-outlined text-[20px]">restaurant</span>
+      </div>
+      <div>
+        <h4 class="text-body-lg font-semibold text-on-surface">Dining</h4>
+        <p class="text-label-caps font-label-caps text-on-surface-variant">£41.99 / £50 spent</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-[24px] transition-transform group-hover:translate-x-1">chevron_right</span>
+    </div>
+  </div>
+  <div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+    <div class="h-full bg-primary" style="width: 84%"></div>
+  </div>
+</div>
+<div class="relative group bg-surface-container-lowest p-4 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] overflow-hidden transition-all hover:scale-[1.01] cursor-pointer border border-transparent hover:border-primary/20">
+  <div class="flex items-center justify-between mb-3">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center text-white" style="background-color: #AD1457">
+        <span class="material-symbols-outlined text-[20px]">directions_car</span>
+      </div>
+      <div>
+        <h4 class="text-body-lg font-semibold text-on-surface">Travel</h4>
+        <p class="text-label-caps font-label-caps text-on-surface-variant">£64.55 / £100 spent</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-[24px] transition-transform group-hover:translate-x-1">chevron_right</span>
+    </div>
+  </div>
+  <div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+    <div class="h-full bg-primary" style="width: 64%"></div>
+  </div>
+</div></div>
+<button class="w-full py-4 flex items-center justify-center gap-2 text-primary font-bold hover:bg-primary-container/10 rounded-xl transition-colors" data-action="add-category" type="button">
+<span class="material-symbols-outlined">add</span>
+<span class="text-body-lg font-body-lg">Add new category</span>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface dark:bg-surface-container pb-safe pt-2 px-2 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/30 rounded-full px-4 py-1 scale-95" href="/prototypes/budgetPlanner/budgetplanner.html">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-caps font-label-caps">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors" href="/prototypes/budgetPlanner/groceries.html">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-label-caps font-label-caps">Budgets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors" href="/prototypes/budgetPlanner/savings.html">
+<span class="material-symbols-outlined" data-icon="savings">savings</span>
+<span class="text-label-caps font-label-caps">Savings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-colors" href="/prototypes/budgetPlanner/settings.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-caps font-label-caps">Settings</span>
+</a>
+</nav>
+<script>
+(() => {
+  const monthData = {
+    "July 2026": {
+      spent: 228.53,
+      budget: 415,
+      percent: 55,
+      categories: [
+        {
+          name: "Groceries",
+          amount: "£68.53 / £30 spent",
+          icon: "shopping_cart",
+          color: "#F9A825",
+          progress: "100%",
+          tone: "bg-error",
+          page: "/prototypes/budgetPlanner/groceries.html",
+        },
+        {
+          name: "Dining",
+          amount: "£41.99 / £50 spent",
+          icon: "restaurant",
+          color: "#00BFA5",
+          progress: "84%",
+          tone: "bg-primary",
+          page: "/prototypes/budgetPlanner/dining.html",
+        },
+        {
+          name: "Travel",
+          amount: "£64.55 / £100 spent",
+          icon: "directions_car",
+          color: "#AD1457",
+          progress: "64%",
+          tone: "bg-primary",
+          page: "/prototypes/budgetPlanner/travel.html",
+        },
+      ],
+    },
+    "August 2026": {
+      spent: 198.4,
+      budget: 410,
+      percent: 48,
+      categories: [
+        {
+          name: "Groceries",
+          amount: "£58.20 / £40 spent",
+          icon: "shopping_cart",
+          color: "#F9A825",
+          progress: "78%",
+          tone: "bg-primary",
+        },
+        {
+          name: "Utilities",
+          amount: "£34.80 / £45 spent",
+          icon: "bolt",
+          color: "#1976D2",
+          progress: "77%",
+          tone: "bg-primary",
+        },
+        {
+          name: "Entertainment",
+          amount: "£22.40 / £35 spent",
+          icon: "movie",
+          color: "#8E24AA",
+          progress: "64%",
+          tone: "bg-primary",
+        },
+      ],
+    },
+    "September 2026": {
+      spent: 301.1,
+      budget: 430,
+      percent: 70,
+      categories: [
+        {
+          name: "Groceries",
+          amount: "£75.10 / £50 spent",
+          icon: "shopping_cart",
+          color: "#F9A825",
+          progress: "100%",
+          tone: "bg-error",
+        },
+        {
+          name: "Travel",
+          amount: "£110.25 / £120 spent",
+          icon: "directions_car",
+          color: "#AD1457",
+          progress: "92%",
+          tone: "bg-primary",
+        },
+        {
+          name: "Wellness",
+          amount: "£15.75 / £25 spent",
+          icon: "self_care",
+          color: "#43A047",
+          progress: "63%",
+          tone: "bg-primary",
+        },
+      ],
+    },
+  };
+
+  const monthOrder = Object.keys(monthData);
+  let currentIndex = 0;
+
+  function renderMonth() {
+    const selectedMonth = monthOrder[currentIndex];
+    const data = monthData[selectedMonth];
+
+    const monthLabel = document.getElementById("current-month");
+    const chartPercent = document.getElementById("chart-percent");
+    const totalSpent = document.getElementById("total-spent");
+    const totalBudget = document.getElementById("total-budget");
+    const categoryContainer = document.getElementById("category-container");
+
+    if (monthLabel) monthLabel.textContent = selectedMonth;
+    if (chartPercent) chartPercent.textContent = `${data.percent}%`;
+    if (totalSpent) totalSpent.textContent = `£ ${data.spent.toFixed(2)}`;
+    if (totalBudget) totalBudget.textContent = `£ ${data.budget}`;
+
+    if (categoryContainer) {
+      categoryContainer.innerHTML = data.categories
+        .map(
+          (category) => `
+            <div class="category-card relative group bg-surface-container-lowest p-4 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] overflow-hidden transition-all hover:scale-[1.01] cursor-pointer border border-transparent hover:border-primary/20" data-category="${category.name}" data-page="${category.page || ""}">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full flex items-center justify-center text-white" style="background-color: ${category.color}">
+                    <span class="material-symbols-outlined text-[20px]">${category.icon}</span>
+                  </div>
+                  <div>
+                    <h4 class="text-body-lg font-semibold text-on-surface">${category.name}</h4>
+                    <p class="text-label-caps font-label-caps text-on-surface-variant">${category.amount}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-[24px] transition-transform group-hover:translate-x-1">chevron_right</span>
+                </div>
+              </div>
+              <div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+                <div class="h-full ${category.tone}" style="width: ${category.progress}"></div>
+              </div>
+            </div>
+          `,
+        )
+        .join("");
+    }
+  }
+
+  window.changeMonth = (direction) => {
+    if (direction === "next") {
+      currentIndex = (currentIndex + 1) % monthOrder.length;
+    } else {
+      currentIndex = (currentIndex - 1 + monthOrder.length) % monthOrder.length;
+    }
+
+    renderMonth();
+  };
+
+  window.addCategory = () => {
+    const categoryContainer = document.getElementById("category-container");
+    if (!categoryContainer) return;
+
+    const newCategory = document.createElement("div");
+    newCategory.className = "category-card relative group bg-surface-container-lowest p-4 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] overflow-hidden transition-all hover:scale-[1.01] cursor-pointer border border-transparent hover:border-primary/20";
+    newCategory.innerHTML = `
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-white" style="background-color: #43A047">
+            <span class="material-symbols-outlined text-[20px]">savings</span>
+          </div>
+          <div>
+            <h4 class="text-body-lg font-semibold text-on-surface">New Goal</h4>
+            <p class="text-label-caps font-label-caps text-on-surface-variant">£0.00 / £25 spent</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[24px] transition-transform group-hover:translate-x-1">chevron_right</span>
+        </div>
+      </div>
+      <div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+        <div class="h-full bg-primary" style="width: 45%"></div>
+      </div>
+    `;
+
+    categoryContainer.appendChild(newCategory);
+  };
+
+  function bindInteractions() {
+    document.querySelectorAll("button[data-action='prev-month']").forEach((button) => {
+      button.addEventListener("click", () => window.changeMonth("prev"));
+    });
+
+    document.querySelectorAll("button[data-action='next-month']").forEach((button) => {
+      button.addEventListener("click", () => window.changeMonth("next"));
+    });
+
+    const addButton = document.querySelector("button[data-action='add-category']");
+    if (addButton) {
+      addButton.addEventListener("click", () => window.addCategory());
+    }
+
+    document.querySelectorAll("[data-nav-page]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = button.getAttribute("data-nav-page");
+        if (target) {
+          window.location.assign(target);
+        }
+      });
+    });
+
+    document.querySelectorAll(".category-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const target = card.getAttribute("data-page");
+        if (target) {
+          window.location.assign(target);
+        }
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderMonth();
+    bindInteractions();
+  });
+})();
+</script>

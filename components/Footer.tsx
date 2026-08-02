@@ -23,7 +23,7 @@ export default function Footer() {
         </div>
         <div className="mt-12 flex flex-col gap-2 border-t border-stone-200 pt-6 text-sm text-stone-500 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} Sixian Chen. All rights reserved.</p>
-          <p>UX / Design Research &middot; PhD, Human-Computer Interaction</p>
+          <p>Creative Technologist &middot; PhD, Human-Computer Interaction</p>
         </div>
       </div>
     </footer>
