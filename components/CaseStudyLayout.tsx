@@ -12,7 +12,7 @@ export default function CaseStudyLayout({
   next: ProjectMeta;
   children: ReactNode;
 }) {
-  const showPrototypePreview = project.slug === "budget-planner";
+  const showHackathonBadge = project.slug === "budget-planner";
 
   return (
     <article>
@@ -22,7 +22,13 @@ export default function CaseStudyLayout({
       >
         <div className="mx-auto max-w-5xl px-6 py-16 sm:px-8 sm:py-24">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-            <div className="flex-1 lg:max-w-[calc(100%-380px)]">
+            <div
+              className={
+                project.prototypeUrl
+                  ? "flex-1 lg:max-w-[calc(100%-380px)]"
+                  : "flex-1"
+              }
+            >
               <Link
                 href="/#work"
                 className="text-sm font-medium text-stone-600 transition hover:text-stone-900"
@@ -60,24 +66,72 @@ export default function CaseStudyLayout({
                 ) : null}
               </dl>
 
-              <Callout icon="🏆" title="Hackathon win">
-                This is a hackathon project that won first place across the Card
-                Servicing Lab.
-              </Callout>
+              {showHackathonBadge ? (
+                <Callout icon="🏆" title="Hackathon win">
+                  This is a hackathon project that won first place across the
+                  Card Servicing Lab.
+                </Callout>
+              ) : null}
             </div>
 
-            {showPrototypePreview ? (
-              <div className="w-full max-w-[390px] lg:ml-8">
-                <div className="mx-auto w-[430px] max-w-full overflow-hidden rounded-[32px] border border-stone-300/80 bg-stone-100 p-2 shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
-                  <div className="overflow-hidden rounded-[28px] bg-white">
+            {project.prototypeUrl ? (
+              <div className="w-full max-w-[430px] lg:ml-8">
+                {project.prototypeFrame === "browser" ? (
+                  <div className="overflow-hidden rounded-2xl border border-stone-300/80 bg-white shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
+                    <div className="flex items-center gap-1.5 border-b border-stone-200 bg-stone-100 px-4 py-3">
+                      <span className="h-2.5 w-2.5 rounded-full bg-stone-300" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-stone-300" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-stone-300" />
+                    </div>
                     <iframe
-                      src="/prototypes/budgetPlanner/budgetplanner.html"
-                      title="Budget Planner prototype"
-                      className="h-[920px] w-[430px] max-w-full border-0 bg-transparent"
-                      style={{ width: 430, height: 920 }}
+                      src={project.prototypeUrl}
+                      title={`${project.title} prototype`}
+                      allowFullScreen
+                      style={{
+                        border: "none",
+                        display: "block",
+                        width: "100%",
+                        aspectRatio: "800 / 450",
+                      }}
                     />
                   </div>
-                </div>
+                ) : (
+                  <div className="mx-auto w-[430px] max-w-full overflow-hidden rounded-[32px] border border-stone-300/80 bg-stone-100 p-2 shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
+                    <div className="h-[920px] w-[430px] max-w-full overflow-hidden rounded-[28px] bg-white">
+                      {project.prototypeExternal ? (
+                        <div className="flex h-full flex-col items-center justify-center gap-4 px-8 text-center">
+                          <span
+                            className="flex h-12 w-12 items-center justify-center rounded-full text-xl"
+                            style={{ backgroundColor: project.accentSoft }}
+                          >
+                            ↗
+                          </span>
+                          <p className="font-display text-lg font-semibold text-stone-900">
+                            Interactive prototype
+                          </p>
+                          <p className="text-sm leading-relaxed text-stone-600">
+                            This prototype can&apos;t be embedded here — open
+                            it in a new tab to try it.
+                          </p>
+                          <a
+                            href={project.prototypeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-2 rounded-full bg-stone-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-stone-700"
+                          >
+                            View live prototype ↗
+                          </a>
+                        </div>
+                      ) : (
+                        <iframe
+                          src={project.prototypeUrl}
+                          title={`${project.title} prototype`}
+                          className="h-full w-full border-0 bg-transparent"
+                        />
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             ) : null}
           </div>

@@ -16,6 +16,9 @@ export type ProjectMeta = {
   accent: string;
   accentSoft: string;
   coverImage?: string;
+  prototypeUrl?: string;
+  prototypeExternal?: boolean;
+  prototypeFrame?: "phone" | "browser";
 };
 
 export const projectSlugs = [
